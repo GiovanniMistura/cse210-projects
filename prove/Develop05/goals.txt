@@ -1,0 +1,4 @@
+260
+eat healty~eat vegetables~10~True
+go to church~sacrament~100
+read the scripture~read them daily~5~110~100~5
