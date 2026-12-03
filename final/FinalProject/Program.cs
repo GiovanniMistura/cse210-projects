@@ -39,7 +39,7 @@ class Program
                 account.printUserName();
                 account.showBalance(); 
                 Console.WriteLine("\n --- . --- . --- . --- . --- . --- . --- . --- . ---");
-                Console.Write("\nContinue? [n/y]");
+                Console.Write("\nContinue? [y/n] ");
                 continueNext = Console.ReadLine();
             }
 
@@ -70,38 +70,56 @@ class Program
                 case "1":
                     {
                         transactionsManager.addTransaction();
+                        Console.WriteLine("Transaction added.");
+                        Thread.Sleep(2000);
                     } break;
                 case "2":
                     {
                         transactionsManager.deleteTransaction();
+                        Console.WriteLine("Transaction deleted.");
+                        Thread.Sleep(2000);
                     } break;
                 case "3":
                     {
                         transactionsManager.addCatergory();
+                        Console.WriteLine("Category added.");
+                        Thread.Sleep(2000);
                     } break;
                 case "4":
                     {
                         transactionsManager.deleteCategory();
+                        Console.WriteLine("Category deleted.");
+                        Thread.Sleep(2000);
                     } break;
                 case "5":
                     {
                         transactionsManager.saveTransactionsManager();
+                        Console.WriteLine("Transaction manager saved.");
+                        Thread.Sleep(2000);
                     } break;
                 case "6":
                     {
                         transactionsManager.loadTransactionManager();
+                        Console.WriteLine("Transaction manager loaded.");
+                        Thread.Sleep(2000);
                     } break;
                 case "7":
                     {
                         transactionsManager.showUpComingBills();
+                        Console.WriteLine("Upcoming bills.");
+                        Thread.Sleep(2000);
                     } break;
                 case "8":
                     {
                         transactionsManager.printTransactions();
+                        Console.WriteLine("List of all transactions or just one chosen type.");
+                        Thread.Sleep(2000);
                     } break;
                 case "9":
                     {
                         transactionsManager.printCategories();
+                        Console.WriteLine("Graph with all the categories spending.");
+                        Thread.Sleep(2000);
                     } break;
             }
         }
