@@ -111,7 +111,7 @@ Program
   - `Transaction.Print()` is marked `virtual` and overridden in `SubscriptionTransaction` to also display `Start date` and `Recurrence`.
   - `TransactionsManager` manages all transactions through a unified `List<Transaction>` collection.
   - `Transaction` uses `[JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]` and `[JsonDerivedType]` attributes so `System.Text.Json` preserves concrete types (`"oneTime"`, `"subscription"`, `"income"`) across save/load cycles.
-- **Composition**: `TransactionsManager` coordinates `Account`, `Report`, and `FileManager` as separate collaborating components.
+- **Abstraction**: `Report.cs` hides the reports calculation and expose only the results. Also `FileManager.cs` does the same thing with saving and loading the file.
 
 ---
 
