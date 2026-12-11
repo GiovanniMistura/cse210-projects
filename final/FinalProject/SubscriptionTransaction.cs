@@ -1,57 +1,78 @@
+using System.Text.Json.Serialization;
+
 class SubscriptionTransaction : Transaction
 {
     private DateOnly _startDate;
-    private float _monthlyRecurrence;
-    private Category _category;
+    private int _recurrence;
+    private DateOnly _lastBillDate;
 
-    private float totSpendingSoFar;
+    // Getters.
+    public DateOnly startDate => _startDate;
+    public int recurrence => _recurrence;
+
+    public DateOnly lastBillDate => _lastBillDate;
 
     public SubscriptionTransaction() {}
 
-    public SubscriptionTransaction(float amount, string description, DateOnly startDate, float monthlyRecurrence, 
-        Category category) : base(amount,description)
+    public SubscriptionTransaction(float amount, string description, DateOnly startDate, int recurrence, 
+        string categoryName) : base(amount,description,categoryName)
     {
         _startDate = startDate;
-        _monthlyRecurrence = monthlyRecurrence;
-        _category = category;
-        totSpendingSoFar = 0;
+        _recurrence = recurrence;
 
     }
 
-    public override void print()
+    [JsonConstructor]
+    public SubscriptionTransaction(float amount, string description, DateOnly startDate, int recurrence, 
+        string categoryName, DateOnly lastBillDate) : base(amount,description,categoryName)
     {
-        Console.WriteLine("Amount: ", _amount);
-        Console.WriteLine("Description: ", _description);
-        Console.WriteLine("Category: ", _category.getName());  
-        Console.WriteLine("Start date: ", _startDate.ToString());
-        Console.WriteLine("Recurrence: " + _monthlyRecurrence);     
+        _startDate = startDate;
+        _recurrence = recurrence;
+        _lastBillDate = lastBillDate;
+
     }
 
-    public DateOnly nextBilling()
+    public override void Print()
     {
-        DateOnly todayDate = new DateOnly();
-        return todayDate; 
+        Console.WriteLine("Amount: " + _amount);
+        Console.WriteLine("Description: " + _description);
+        Console.WriteLine("Category: " + _categoryName);  
+        Console.WriteLine("Start date: " + _startDate.ToString());
+        Console.WriteLine("Recurrence: " + _recurrence);     
     }
 
-    // Getters and setters.
-    public DateOnly getStartDate()
+    // Returns the next billing date from today.
+    public DateOnly NextBilling()
     {
-        return _startDate;
+ 
+        DateOnly today = DateOnly.FromDateTime(DateTime.Today);
+        DateOnly nextDate = _startDate;
+        int occurrence = 0;
+        // Update next date with the new billing date until is lower than today.
+        while (nextDate <= today)
+        {
+            occurrence++;
+            nextDate = _startDate.AddMonths(occurrence * _recurrence);
+        }
+
+        return nextDate; 
     }
 
-    public void setStartDate(DateOnly startDate)
+    // Setters.
+
+    public void SetStartDate(DateOnly startDate)
     {
         _startDate = startDate;
     }
 
-    public float getMonthlyRecurrence()
+    public void SetRecurrence(int recurrence)
     {
-        return _monthlyRecurrence;
+        _recurrence = recurrence;
     }
 
-    public void setMonthlyRecurrence(float monthlyRecurrence)
+    public void SetLastBillDate(DateOnly lastBillDate)
     {
-        _monthlyRecurrence = monthlyRecurrence;
+        _lastBillDate = lastBillDate;
     }
 
 

@@ -1,67 +1,99 @@
 using System;
 
+// TODO: 
+// check the that the prints are good and understandable 
+// Add comments and try and catch for parse.
 class Program
 {
     static void Main(string[] args)
     {
+        // Initial variables.
         Account account = null;
         TransactionsManager transactionsManager = null;
         FileManager fileManager = new FileManager();
         Report report = new Report();
         
+        // Possibility to load a file at the start.
         Console.WriteLine("Welcome to the the Money Tracker App!");
         Console.Write("\nDo you want to load a file? [y/n] ");
         string loadNewFile = Console.ReadLine();
         if (loadNewFile.Equals("y"))
         {
-            Console.Write("Insert the file name: ");
-            fileManager.setFileName(Console.ReadLine());
             account = new Account();
             transactionsManager = new TransactionsManager(account,report,fileManager);
-            transactionsManager.loadTransactionManager();
+            transactionsManager.LoadTransactionManager();
 
         } else
-        {
+        {   
+            // If not get account and categories info from the user.
             string continueNext = "n";
             while (continueNext.Equals("n"))
             {
                 Console.Clear();
+                Console.Write("\x1b[3J");
+                // Account.
                 Console.WriteLine("\nCreate your account! ");
-                Console.Write("\nInsert username:  ");
+                Console.Write("\nInsert username: ");
                 string userName = Console.ReadLine();
 
-                Console.Write("Insert balance:  ");
-                float balance = float.Parse(Console.ReadLine());
+                float balance = 0;
+                try
+                {
+                    Console.Write("Insert balance in dollars: ");
+                    balance = float.Parse(Console.ReadLine());
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("Wrong value!");
+                    Environment.Exit(1);
+                }
 
                 account = new Account(userName,balance);
-                Console.WriteLine("\n --- . --- . --- . --- . --- . --- . --- . --- . ---");
-                Console.WriteLine("Account recap: ");
-                account.printUserName();
-                account.showBalance(); 
-                Console.WriteLine("\n --- . --- . --- . --- . --- . --- . --- . --- . ---");
+                Console.WriteLine("════════════════════════════════════════");
                 Console.Write("\nContinue? [y/n] ");
                 continueNext = Console.ReadLine();
             }
 
             transactionsManager = new TransactionsManager(account,report,fileManager);
+
+            string continueNext2 = "y";
+            while (continueNext2.Equals("y"))
+            {
+                Console.Clear();
+                Console.Write("\x1b[3J");
+                // Categories.
+                Console.WriteLine("\nAdd Categories! ");
+                Console.WriteLine("\n[For income transactions a default category is already created]");
+                transactionsManager.AddCatergory();
+                Console.Write("\nAdd another one? [y/n] ");
+                continueNext2 = Console.ReadLine();
+            }
             
         }
-       
 
+        // Update Subscription transactions payments, if present.
+        transactionsManager.UpdateBalanceFromSubscriptions();
+
+        // Main menu.
         string userInput = "";
-        while (!userInput.Equals("10"))
+        while (!userInput.Equals("12"))
         {
             Console.Clear();
+            Console.Write("\x1b[3J");
+            Console.WriteLine("\n══════════════════ MENU ══════════════════");
+            transactionsManager.PrintBalance();
             Console.WriteLine("\n1. Add a transaction.");
             Console.WriteLine("2. Remove a transaction.");
-            Console.WriteLine("3. Add a category.");
-            Console.WriteLine("4. Remove a category.");
-            Console.WriteLine("5. Save in file.");
-            Console.WriteLine("6. Load file.");
-            Console.WriteLine("7. Check up coming bills.");
-            Console.WriteLine("8. Show Transactions.");
-            Console.WriteLine("9. Show Category Report.");
-            Console.WriteLine("10. Quit.");
+            Console.WriteLine("3. Show Transactions.");
+            Console.WriteLine("4. Modify a Transaction.");
+            Console.WriteLine("5. Add a category.");
+            Console.WriteLine("6. Remove a category.");
+            Console.WriteLine("7. Show Categories.");
+            Console.WriteLine("8. Save in file.");
+            Console.WriteLine("9. Load file.");
+            Console.WriteLine("10. Check up coming bills.");
+            Console.WriteLine("11. Show Report.");
+            Console.WriteLine("12. Quit.");
             Console.Write("\nInsert options: ");
             userInput = Console.ReadLine();
 
@@ -69,59 +101,89 @@ class Program
             {
                 case "1":
                     {
-                        transactionsManager.addTransaction();
-                        Console.WriteLine("Transaction added.");
-                        Thread.Sleep(2000);
+                        Console.Clear();
+                        Console.Write("\x1b[3J");
+                        transactionsManager.AddTransaction();
+                        Program.continueUserPrompt();
                     } break;
                 case "2":
                     {
-                        transactionsManager.deleteTransaction();
-                        Console.WriteLine("Transaction deleted.");
-                        Thread.Sleep(2000);
+                        Console.Clear();
+                        Console.Write("\x1b[3J");
+                        transactionsManager.DeleteTransaction();
+                        Program.continueUserPrompt();
                     } break;
                 case "3":
                     {
-                        transactionsManager.addCatergory();
-                        Console.WriteLine("Category added.");
-                        Thread.Sleep(2000);
+                        Console.Clear();
+                        Console.Write("\x1b[3J");
+                        transactionsManager.PrintTransactions();
+                        Program.continueUserPrompt();
                     } break;
                 case "4":
                     {
-                        transactionsManager.deleteCategory();
-                        Console.WriteLine("Category deleted.");
-                        Thread.Sleep(2000);
+                        Console.Clear();
+                        Console.Write("\x1b[3J");
+                        transactionsManager.ModifyTransaction();
+                        Program.continueUserPrompt();
                     } break;
                 case "5":
                     {
-                        transactionsManager.saveTransactionsManager();
-                        Console.WriteLine("Transaction manager saved.");
-                        Thread.Sleep(2000);
+                        Console.Clear();
+                        Console.Write("\x1b[3J");
+                        transactionsManager.AddCatergory();
+                        Program.continueUserPrompt();
                     } break;
                 case "6":
                     {
-                        transactionsManager.loadTransactionManager();
-                        Console.WriteLine("Transaction manager loaded.");
-                        Thread.Sleep(2000);
+                        Console.Clear();
+                        Console.Write("\x1b[3J");
+                        transactionsManager.DeleteCategory();
+                        Program.continueUserPrompt();
                     } break;
                 case "7":
                     {
-                        transactionsManager.showUpComingBills();
-                        Console.WriteLine("Upcoming bills.");
-                        Thread.Sleep(2000);
+                        Console.Clear();
+                        Console.Write("\x1b[3J");
+                        transactionsManager.PrintCategories();
+                        Program.continueUserPrompt();
                     } break;
                 case "8":
                     {
-                        transactionsManager.printTransactions();
-                        Console.WriteLine("List of all transactions or just one chosen type.");
-                        Thread.Sleep(2000);
+                        Console.Clear();
+                        Console.Write("\x1b[3J");
+                        transactionsManager.SaveTransactionsManager();
+                        Program.continueUserPrompt();
                     } break;
                 case "9":
                     {
-                        transactionsManager.printCategories();
-                        Console.WriteLine("Graph with all the categories spending.");
-                        Thread.Sleep(2000);
+                        Console.Clear();
+                        Console.Write("\x1b[3J");
+                        transactionsManager.LoadTransactionManager();
+                        Program.continueUserPrompt();
+                    } break;
+                case "10":
+                    {
+                        Console.Clear();
+                        Console.Write("\x1b[3J");
+                        transactionsManager.ShowUpComingBills();
+                        Program.continueUserPrompt();
+                    } break;
+                case "11":
+                    {
+                        Console.Clear();
+                        Console.Write("\x1b[3J");
+                        transactionsManager.PrintReport();
+                        Program.continueUserPrompt();
                     } break;
             }
         }
+    }
+
+    // Utility function.
+    private static void continueUserPrompt()
+    {
+        Console.Write("\nPress Enter to continue...");
+        string proceed = Console.ReadLine();
     }
 }

@@ -1,0 +1,46 @@
+{
+  "Transactions": [
+    {
+      "$type": "oneTime",
+      "amount": 23,
+      "description": "fast food",
+      "categoryName": "food"
+    },
+    {
+      "$type": "subscription",
+      "startDate": "2026-12-08",
+      "lastBillDate": "2026-12-08",
+      "recurrence": 1,
+      "amount": 25,
+      "description": "netflix",
+      "categoryName": "leasure"
+    },
+    {
+      "$type": "income",
+      "amount": 100,
+      "description": "payday",
+      "categoryName": "leasure"
+    }
+  ],
+  "Categories": [
+    {
+      "name": "Income",
+      "spendingLimit": 0,
+      "totalSpeding": 100
+    },
+    {
+      "name": "food",
+      "spendingLimit": 100,
+      "totalSpeding": 23
+    },
+    {
+      "name": "leasure",
+      "spendingLimit": 100,
+      "totalSpeding": 25
+    }
+  ],
+  "Account": {
+    "userName": "gio",
+    "moneyBalance": 200
+  }
+}

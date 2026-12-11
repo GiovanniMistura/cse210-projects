@@ -1,18 +1,14 @@
+using System.Text.Json.Serialization;
+
 class OneTimeTransaction : Transaction
 {
-    private Category _category;
-     
     public OneTimeTransaction() {}
 
-    public OneTimeTransaction(float amount, string description, Category category) : base(amount,description)
+    [JsonConstructor]
+    public OneTimeTransaction(float amount, string description, string categoryName) : base(amount,description,categoryName)
     {
-        _category = category;
+        
     }
 
-    public override void print()
-    {
-        Console.WriteLine("Amount: ", _amount);
-        Console.WriteLine("Description: ", _description);
-        Console.WriteLine("Category: ", _category.getName());
-    }
+    
 }

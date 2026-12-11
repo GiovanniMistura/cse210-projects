@@ -1,8 +1,11 @@
+using System.Text.Json.Serialization;
+
 class IncomeTransaction : Transaction
 {
     public IncomeTransaction() {}
 
-    public IncomeTransaction(float amount, string description) : base(amount,description)
+    [JsonConstructor]
+    public IncomeTransaction(float amount, string description,string categoryName) : base(amount,description,categoryName)
     {
         
     }
